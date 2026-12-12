@@ -1,0 +1,60 @@
+v8-supercar-lab/
+├── AGENT.md                      # Persistent Antigravity workspace rules
+├── docs/
+│   ├── PRD.md                    # Product Requirements Document
+│   └── reference/                # Your 4 PNG mockups for visual comparison
+├── public/
+│   └── mediapipe/                # Self-hosted WASM + hand_landmarker.task
+├── scripts/
+│   └── fetch-mediapipe.mjs       # Postinstall script to copy/fetch local assets
+├── src/
+│   ├── main.ts                   # App bootstrap & single requestAnimationFrame loop
+│   ├── types/                    # Shared Intent, PartSpec, Mission, AppState types
+│   ├── state/
+│   │   └── store.ts              # Reactive pub/sub store
+│   ├── car/
+│   │   ├── parts.json            # Authoritative 55-assembly metadata & teardown graph
+│   │   ├── carBuilder.ts         # Orchestrates all 10 system builders + hitboxes
+│   │   ├── engineSim.ts          # Flat-plane V8 crank/piston/rod/cam/valve kinematics
+│   │   ├── shell.ts              # Sculpted procedural supercar shell + X-ray shader
+│   │   └── build/                # Modular procedural geometry builders:
+│   │       ├── materials.ts      # Shared PBR materials (anodized, forged, carbon, etc.)
+│   │       ├── chassis.ts        # Spaceframe, carbon floor/firewall, crash structure
+│   │       ├── engine.ts         # Block, heads, cam covers, crank, pistons, rods, cams, valves
+│   │       ├── intakeExhaust.ts  # Plenum, throttles, headers, cats, silencer, quad tips
+│   │       ├── drivetrain.ts     # Flywheel, clutch, 7-speed transaxle, LSD, shafts
+│   │       ├── suspension.ts     # 4× double wishbones, coilovers, uprights/hubs
+│   │       ├── brakes.ts         # 4× drilled discs, 4-piston calipers
+│   │       ├── wheels.ts         # 4× 20" forged multi-spoke wheels & tires
+│   │       ├── steering.ts       # Rack, tie rods, column, steering wheel
+│   │       └── ancillaries.ts    # Twin radiators/coolant lines, fuel tank, battery, alt/starter
+│   ├── scene/
+│   │   ├── stage.ts              # Renderer, AgX, RoomEnvironment, lights, floor, turntable
+│   │   ├── cameraRig.ts          # Orbit/tilt with inertia, focus zoom, reset spring
+│   │   ├── explode.ts            # 4-layer spring-damped explode + mount tether lines
+│   │   ├── focus.ts              # Part isolation, ghosting, per-part motion demo
+│   │   └── labels.ts             # 3D→2D projection + force-directed anti-overlap solver
+│   ├── input/
+│   │   ├── handSource.ts         # Live webcam | ?sim=1 virtual hand | JSON replay
+│   │   ├── oneEuro.ts            # One Euro smoothing filter
+│   │   ├── gestureEngine.ts      # Normalized pinch hysteresis, 2-hand spread, drift fix
+│   │   └── pointerAdapter.ts     # Mouse/wheel/keyboard → unified Intents
+│   ├── interaction/
+│   │   ├── controller.ts         # Consumes Intents ONLY; raycast, drag plane, snap, fly-back
+│   │   └── rules.ts              # removeFirst/blocks validator & 4 guided missions
+│   ├── audio/
+│   │   └── synth.ts              # Web Audio V8 RPM hum + mechanical snap/click SFX
+│   └── ui/
+│       ├── hud.ts                # Top bar, bottom dock, paint swatches, toast banners
+│       ├── systemsPanel.ts       # Collapsible 10-system tree with live counts
+│       ├── focusCard.ts          # Part card, 4-stroke tracker, interactive Works-With pills
+│       ├── missionPanel.ts       # Guided mission selector, checklist, timer, celebration
+│       ├── cameraCard.ts         # Mirrored feed, hand skeletons, lighting chip, privacy line
+│       ├── tutorial.ts           # 3-step skippable onboarding overlay
+│       └── announcer.ts          # ARIA live region + keyboard-accessible assembly list
+├── tests/
+│   ├── unit/                     # Vitest: kinematics, oneEuro, gestureEngine, rules
+│   └── e2e/                      # Playwright: full mission via ?sim=1 + visual checks
+├── index.html
+├── vercel.json
+└── package.json

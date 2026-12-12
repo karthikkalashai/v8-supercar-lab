@@ -1,0 +1,131 @@
+# 1. Product Requirements Document (PRD)
+
+### 1.1 Product Overview
+**V8 Supercar Lab** is a browser-based, webcam hand-gesture interactive 3D engineering lab. Standing or sitting in front of a laptop, a user can inspect a sleek, original mid-engine V8 supercar, toggle its sculpted exterior shell between **Shell On**, **X-Ray**, and **Shell Off**, run its flat-plane V8 engine in real time or slow motion, blow the car apart into layered systems using two-hand gestures, isolate any of the 55 mechanical assemblies to see how it works, and complete guided mechanic teardown/rebuild missions.
+
+### 1.2 Target Scope (Prototype: M1–M4 + Studio Sportscar Shell)
+* **In Scope:**
+  * Full **55-assembly mechanical core** modeled procedurally in Three.js (zero paid or external 3D assets).
+  * **Sculpted procedural sportscar exterior shell** with `Shell On` (6 clearcoat paint swatches), `X-Ray` (translucent Fresnel rim-lit overlay), and `Shell Off` (bare spaceframe + mechanicals).
+  * **Working flat-plane V8 engine simulation** (crankshaft, 8 pistons, 8 connecting rods, 4 camshafts at ½ crank speed, 16 valves on a 720° 4-stroke cycle, emissive combustion glow, spinning flywheel/clutch, throttle slider from 1,100 rpm upward, 60 rpm slow-motion mode).
+  * **Three operating modes:** `Explore`, `Free removal`, and `Guided` (4 real-order teardown missions driven by `removeFirst` / `blocks` dependencies).
+  * **Focus & Inspection mode:** Isolates any selected part, animates its motion, displays plain-language explanation, typical class specs, interactive `Works with` pills, and a live 4-stroke cycle indicator for engine internals.
+  * **Dual Input Architecture:** Full mouse/keyboard support + live **MediaPipe Hand Landmarker** webcam tracking (pinch-to-rotate, pinch-to-grab/snap, two-hand pinch-spread to explode, pinch-hold to focus, tracking-loss freeze & fresh-pinch recovery).
+  * **Deterministic Simulation Mode (`?sim=1`):** Scriptable virtual hands for automated Playwright tests and camera-free demos.
+  * **Synthesized Web Audio:** Optional (muted by default) RPM-linked V8 engine hum and mechanical click/snap cues.
+* **Out of Scope (Phase 2 / M7):**
+  * Removable individual exterior body panels and full cockpit interior (the shell toggles as a unified sculpted assembly for now).
+  * Mobile/tablet support, driving physics, user accounts, cloud leaderboards, or real car brand names/logos.
+
+### 1.3 Visual & UX Requirements
+* **Environment:** Night-time design studio—dark graphite floor with subtle grid, cyan turntable ring, studio `RoomEnvironment` PMREM reflections, soft key/rim lighting, AgX tone mapping.
+* **Typography & Palette:** `Manrope` font, dark glassmorphic panels, cyan accent for active interaction, amber for locked/warning states, green for tracking/completed steps. System category colors appear only as small swatches in the Systems tree.
+* **Layout:**
+  * **Top Bar:** Brand badge (`V8 Supercar Lab`), Mode switcher (`Explore` / `Free removal` / `Guided`), Assemblies fitted counter (`55 of 55 fitted`), live RPM gauge, Shell toggle (`Shell on` / `X-ray` / `Shell off`), Hand tracking status chip, Reset view, Sound toggle, Help button.
+  * **Right Panel:** Collapsible panel switching contextually between **Systems Tree** (10 systems, 55 assemblies), **Focus Card** (part details + `Show alone` / `Slow motion` / `Remove`), and **Mission Panel** (step checklist + timer). Auto-collapses when Exploded View > 40% to keep laptop viewports spacious.
+  * **Bottom Dock:** Exploded view slider (0–100% across 4 layers), Throttle slider, `Engine running` & `Slow motion` toggles, and 6 paint swatches when `Shell on` is active.
+  * **Bottom-Left Card:** Collapsible mirrored webcam preview with live skeleton overlay, `Left`/`Right` hand status chips, lighting quality indicator, and local-privacy notice.
+  * **In-Scene Callouts:** Projected 2D labels with leader lines and 2D collision repulsion (capped to active system or top 6 nearest parts so labels never stack into clutter).
+
+### 1.4 Performance & Demo Laptop Targets
+* **Frame Rate:** 60 fps target, never below 30 fps with webcam tracking active.
+* **Render Budget:** ≤ 300 draw calls with shell on; ≤ 1M triangles; `devicePixelRatio` capped at `1.75`; instanced meshes for repeated hardware (pistons, rods, valves, spokes, fasteners); adaptive quality fallback (drops shadows → lowers DPR) if frame time exceeds 20 ms for 2 consecutive seconds.
+* **Tracking Budget:** MediaPipe at 640×480, throttled to ≤ 30 Hz with cursor interpolation at 60 Hz; pauses automatically when tab is hidden or camera is off.
+* **Privacy & Reliability:** Video never leaves the browser; MediaPipe WASM and `hand_landmarker.task` self-hosted in `public/mediapipe/` with zero runtime CDN dependency; instant one-click fallback to Mouse & Keyboard if camera is denied or room lighting is poor.
+
+---
+
+# 2. Tailor-Made Antigravity Build Plan
+
+### 2.1 Tech Stack & Repository Structure
+* **Build & Core:** `vite` + `typescript` (vanilla TS), `three@0.187.0`, `@mediapipe/tasks-vision@1.2.3`.
+* **Testing:** `vitest` (unit math/rules tests) + `playwright` (headless Chromium E2E with `?sim=1` + visual screenshot verification).
+* **Hosting:** Vercel (`vercel.json` with `Permissions-Policy: camera=(self)` and immutable cache headers for WASM/model files).
+
+```text
+v8-supercar-lab/
+├── AGENT.md                      # Persistent Antigravity workspace rules
+├── docs/
+│   ├── PRD.md                    # Product Requirements Document
+│   └── reference/                # 4 PNG mockups for visual comparison
+├── public/
+│   └── mediapipe/                # Self-hosted WASM + hand_landmarker.task
+├── scripts/
+│   └── fetch-mediapipe.mjs       # Postinstall script to copy/fetch local assets
+├── src/
+│   ├── main.ts                   # App bootstrap & single requestAnimationFrame loop
+│   ├── types/                    # Shared Intent, PartSpec, Mission, AppState types
+│   ├── state/
+│   │   └── store.ts              # Reactive pub/sub store
+│   ├── car/
+│   │   ├── parts.json            # Authoritative 55-assembly metadata & teardown graph
+│   │   ├── carBuilder.ts         # Orchestrates all 10 system builders + hitboxes
+│   │   ├── engineSim.ts          # Flat-plane V8 crank/piston/rod/cam/valve kinematics
+│   │   ├── shell.ts              # Sculpted procedural supercar shell + X-ray shader
+│   │   └── build/                # Modular procedural geometry builders:
+│   │       ├── materials.ts      # Shared PBR materials (anodized, forged, carbon, etc.)
+│   │       ├── chassis.ts        # Spaceframe, carbon floor/firewall, crash structure
+│   │       ├── engine.ts         # Block, heads, cam covers, crank, pistons, rods, cams, valves
+│   │       ├── intakeExhaust.ts  # Plenum, throttles, headers, cats, silencer, quad tips
+│   │       ├── drivetrain.ts     # Flywheel, clutch, 7-speed transaxle, LSD, shafts
+│   │       ├── suspension.ts     # 4× double wishbones, coilovers, uprights/hubs
+│   │       ├── brakes.ts         # 4× drilled discs, 4-piston calipers
+│   │       ├── wheels.ts         # 4× 20" forged multi-spoke wheels & tires
+│   │       ├── steering.ts       # Rack, tie rods, column, steering wheel
+│   │       └── ancillaries.ts    # Twin radiators/coolant lines, fuel tank, battery, alt/starter
+│   ├── scene/
+│   │   ├── stage.ts              # Renderer, AgX, RoomEnvironment, lights, floor, turntable
+│   │   ├── cameraRig.ts          # Orbit/tilt with inertia, focus zoom, reset spring
+│   │   ├── explode.ts            # 4-layer spring-damped explode + mount tether lines
+│   │   ├── focus.ts              # Part isolation, ghosting, per-part motion demo
+│   │   └── labels.ts             # 3D→2D projection + force-directed anti-overlap solver
+│   ├── input/
+│   │   ├── handSource.ts         # Live webcam | ?sim=1 virtual hand | JSON replay
+│   │   ├── oneEuro.ts            # One Euro smoothing filter
+│   │   ├── gestureEngine.ts      # Normalized pinch hysteresis, 2-hand spread, drift fix
+│   │   └── pointerAdapter.ts     # Mouse/wheel/keyboard → unified Intents
+│   ├── interaction/
+│   │   ├── controller.ts         # Consumes Intents ONLY; raycast, drag plane, snap, fly-back
+│   │   └── rules.ts              # removeFirst/blocks validator & 4 guided missions
+│   ├── audio/
+│   │   └── synth.ts              # Web Audio V8 RPM hum + mechanical snap/click SFX
+│   └── ui/
+│       ├── hud.ts                # Top bar, bottom dock, paint swatches, toast banners
+│       ├── systemsPanel.ts       # Collapsible 10-system tree with live counts
+│       ├── focusCard.ts          # Part card, 4-stroke tracker, interactive Works-With pills
+│       ├── missionPanel.ts       # Guided mission selector, checklist, timer, celebration
+│       ├── cameraCard.ts         # Mirrored feed, hand skeletons, lighting chip, privacy line
+│       ├── tutorial.ts           # 3-step skippable onboarding overlay
+│       └── announcer.ts          # ARIA live region + keyboard-accessible assembly list
+├── tests/
+│   ├── unit/                     # Vitest: kinematics, oneEuro, gestureEngine, rules
+│   └── e2e/                      # Playwright: full mission via ?sim=1 + visual checks
+├── index.html
+├── vercel.json
+└── package.json
+```
+
+### 2.2 Engineering Strategy for the "Proper Sportscar Look" (`src/car/shell.ts`)
+1. **Cross-Section Lofting:** Define 14–16 longitudinal stations along the 4.5 m length (`z = -2.25` to `+2.25`), each specified by symmetric control points (underbody rocker, flared wheel-arch haunches, sharp beltline crease, tucked greenhouse/canopy, and tapered rear deck). Interpolate smoothly with `CatmullRomCurve3` and stitch into indexed `BufferGeometry` with creased normals along the shoulder line and splitter edge.
+2. **Signature Supercar Proportions:** Low `1.15 m` roofline, wide `2.0 m` track haunches, cab-forward teardrop windscreen, sculpted side air-intake ducts behind the doors, and a recessed glass engine bay louver/cover so the red cam covers and intake plenum remain subtly visible even with `Shell On`.
+3. **Automotive Trim & Lighting:**
+   * Sharp twin LED DRL light blades up front + full-width red emissive tail-light blade across the rear fascia.
+   * Matte carbon-fiber front splitter, side skirts, and multi-fin rear diffuser framing the quad exhaust tips.
+   * Gloss-black A-pillars and tinted physical glass (`transmission: 0.72, ior: 1.5`) for the canopy and engine cover.
+4. **Three Shell States:**
+   * **Shell On:** `MeshPhysicalMaterial` (`metalness: 0.35, roughness: 0.18, clearcoat: 1.0, clearcoatRoughness: 0.06`) with 6 curated paint swatches (Crimson, Pearl White, Grigio Graphite, Acid Yellow, Sapphire Blue, Stealth Matte Carbon).
+   * **X-Ray:** Smoothly cross-fades to a translucent Fresnel rim-lit material (`depthWrite: false`, subtle tint, glowing silhouette edges) so all 55 internal mechanicals and the running V8 read crisply through the body.
+   * **Shell Off:** Hides the shell group, revealing the bare aluminum spaceframe and mechanical core.
+
+### 2.3 Sprint-by-Sprint Execution Plan (With Verification Gates)
+
+| Sprint | Focus | Key Deliverables | Antigravity Verification Gate |
+|---|---|---|---|
+| **Sprint 1** | **Scaffold, Stage & Data Graph** | Vite + TS setup, `public/mediapipe/` fetch script, `RoomEnvironment` dark studio stage, `cameraRig`, full 55-part `src/car/parts.json` with validated `removeFirst`/`blocks`/`explode.layer` graph. | `npm run typecheck` + Vitest validates `parts.json` has 55 unique IDs, zero circular `removeFirst` dependencies, and valid mount vectors. |
+| **Sprint 2** | **55-Part Core & Running V8** | All 10 modular system builders, instanced internals, exact flat-plane V8 kinematics (`engineSim.ts`) with combustion glow, throttle & 60 rpm slow-mo. | Vitest kinematic tests (piston stroke bounds, valve timing per 720° cycle) + browser screenshot of `Shell Off` verifying alignment & zero clipping. |
+| **Sprint 3** | **Proper Sportscar Shell & HUD** | Parametric lofted supercar shell (`shell.ts`) with LEDs, carbon aero, glass engine cover, 6 paint swatches, Fresnel X-Ray mode, full glassmorphic HUD & Systems panel. | Browser visual check of `Shell On`, `X-Ray`, and `Shell Off` states; draw call count verified `≤ 300`. |
+| **Sprint 4** | **Interactions, Explode, Focus & Missions (M1–M2)** | Unified Intent controller, pointer/keyboard adapter, 4-layer spring explode + tether lines, anti-overlap 2D labels, Focus mode with 4-stroke tracker & clickable `Works with` pills, Free removal + magnetic snap, 4 Guided Missions, Web Audio synth. | Vitest rules/snap tests + Playwright E2E completing *"Replace rear left brake disc"* via mouse + screenshots of Exploded and Focus views. |
+| **Sprint 5** | **Gesture Engine & Sim Mode (M3)** | `oneEuro.ts`, `gestureEngine.ts` (palm-normalized pinch hysteresis `0.25`/`0.40`, 80 ms pre-pinch drift fix, wrist-proximity hand tracking, 2-hand spread, 600 ms focus hold, 150 ms tracking-loss freeze), `?sim=1` virtual hand driver. | Vitest unit tests on One Euro & pinch hysteresis + Playwright E2E completing a guided mission using `?sim=1` synthetic hand stream. |
+| **Sprint 6** | **Live Webcam, Polish & Vercel Prep (M4–M6)** | MediaPipe Hand Landmarker live camera integration, collapsible Camera Card with skeleton canvas & lighting quality badge, 3-step skippable gesture tutorial, ARIA live announcer, adaptive quality monitor, `vercel.json`. | Full `vitest` + `playwright` green suite, production `vite build` clean, manual live webcam test on demo laptop. |
+
+---

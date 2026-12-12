@@ -1,0 +1,1102 @@
+[
+  {
+    "id": "engine_block",
+    "name": "Engine block",
+    "system": "engine",
+    "summary": "The cast aluminum 90-degree V8 crankcase that houses the eight cylinder bores, main bearing journals, and coolant jackets.",
+    "worksWith": ["crankshaft", "pistons", "cylinder_head_l", "cylinder_head_r", "oil_sump"],
+    "specs": [
+      { "label": "Layout", "value": "90° V8", "typical": true },
+      { "label": "Displacement", "value": "4.0 L", "typical": true },
+      { "label": "Material", "value": "Cast aluminum", "typical": true },
+      { "label": "Deck", "value": "Closed-deck", "typical": true }
+    ],
+    "mountPos": [0, 0.42, 0.55],
+    "snapRadius": 0.28,
+    "explode": { "layer": 4, "vector": [0, 0.25, 0], "distance": 0.35 },
+    "removeFirst": ["crankshaft", "alternator_starter", "radiators_lines"],
+    "blocks": ["spaceframe"],
+    "enginePart": true,
+    "buried": true
+  },
+  {
+    "id": "cylinder_head_l",
+    "name": "Left cylinder head",
+    "system": "engine",
+    "summary": "Seals the top of the left bank's four cylinders and routes intake air and exhaust gases through precision-machined ports.",
+    "worksWith": ["engine_block", "camshafts_l", "cam_cover_l", "valves", "exhaust_headers_l"],
+    "specs": [
+      { "label": "Valves / bank", "value": "16 (4 per cyl)", "typical": true },
+      { "label": "Material", "value": "Heat-treated alloy", "typical": true },
+      { "label": "Compression", "value": "12.5 : 1", "typical": true },
+      { "label": "Cooling", "value": "Cross-flow", "typical": true }
+    ],
+    "mountPos": [-0.22, 0.62, 0.55],
+    "snapRadius": 0.22,
+    "explode": { "layer": 3, "vector": [-0.75, 0.65, 0], "distance": 0.85 },
+    "removeFirst": ["camshafts_l", "exhaust_headers_l"],
+    "blocks": ["valves", "pistons"],
+    "enginePart": true,
+    "buried": true
+  },
+  {
+    "id": "cylinder_head_r",
+    "name": "Right cylinder head",
+    "system": "engine",
+    "summary": "Seals the top of the right bank's four cylinders, forming the combustion chambers and housing the right valvetrain.",
+    "worksWith": ["engine_block", "camshafts_r", "cam_cover_r", "valves", "exhaust_headers_r"],
+    "specs": [
+      { "label": "Valves / bank", "value": "16 (4 per cyl)", "typical": true },
+      { "label": "Material", "value": "Heat-treated alloy", "typical": true },
+      { "label": "Compression", "value": "12.5 : 1", "typical": true },
+      { "label": "Cooling", "value": "Cross-flow", "typical": true }
+    ],
+    "mountPos": [0.22, 0.62, 0.55],
+    "snapRadius": 0.22,
+    "explode": { "layer": 3, "vector": [0.75, 0.65, 0], "distance": 0.85 },
+    "removeFirst": ["camshafts_r", "exhaust_headers_r"],
+    "blocks": ["valves", "pistons"],
+    "enginePart": true,
+    "buried": true
+  },
+  {
+    "id": "cam_cover_l",
+    "name": "Left cam cover",
+    "system": "engine",
+    "summary": "The signature wrinkle-red magnesium cover that seals oil around the left bank's twin overhead camshafts and coil packs.",
+    "worksWith": ["cylinder_head_l", "camshafts_l", "intake_plenum"],
+    "specs": [
+      { "label": "Material", "value": "Cast magnesium", "typical": true },
+      { "label": "Finish", "value": "Crinkle red", "typical": true },
+      { "label": "Seal", "value": "Molded elastomer", "typical": true },
+      { "label": "Weight", "value": "~1.8 kg", "typical": true }
+    ],
+    "mountPos": [-0.30, 0.72, 0.55],
+    "snapRadius": 0.2,
+    "explode": { "layer": 2, "vector": [-0.72, 0.7, 0], "distance": 1.15 },
+    "removeFirst": ["intake_plenum"],
+    "blocks": ["camshafts_l"],
+    "enginePart": true,
+    "buried": false
+  },
+  {
+    "id": "cam_cover_r",
+    "name": "Right cam cover",
+    "system": "engine",
+    "summary": "Encloses the right bank's dual camshafts, retaining pressurized valve-train oil while shielding ignition coils from heat.",
+    "worksWith": ["cylinder_head_r", "camshafts_r", "intake_plenum"],
+    "specs": [
+      { "label": "Material", "value": "Cast magnesium", "typical": true },
+      { "label": "Finish", "value": "Crinkle red", "typical": true },
+      { "label": "Seal", "value": "Molded elastomer", "typical": true },
+      { "label": "Weight", "value": "~1.8 kg", "typical": true }
+    ],
+    "mountPos": [0.30, 0.72, 0.55],
+    "snapRadius": 0.2,
+    "explode": { "layer": 2, "vector": [0.72, 0.7, 0], "distance": 1.15 },
+    "removeFirst": ["intake_plenum"],
+    "blocks": ["camshafts_r"],
+    "enginePart": true,
+    "buried": false
+  },
+  {
+    "id": "crankshaft",
+    "name": "Crankshaft",
+    "system": "engine",
+    "summary": "A flat-plane forged steel shaft with 0-180-180-0 degree crankpins that converts piston thrust into high-revving rotational power.",
+    "worksWith": ["connecting_rods", "pistons", "flywheel", "engine_block"],
+    "specs": [
+      { "label": "Plane", "value": "180° flat-plane", "typical": true },
+      { "label": "Redline", "value": "8,500 rpm", "typical": true },
+      { "label": "Material", "value": "Billet forged steel", "typical": true },
+      { "label": "Firing order", "value": "1-5-3-7-4-8-2-6", "typical": true }
+    ],
+    "mountPos": [0, 0.36, 0.55],
+    "snapRadius": 0.22,
+    "explode": { "layer": 4, "vector": [0, -0.75, 0.2], "distance": 0.65 },
+    "removeFirst": ["connecting_rods", "flywheel"],
+    "blocks": ["engine_block"],
+    "enginePart": true,
+    "buried": true
+  },
+  {
+    "id": "pistons",
+    "name": "Pistons (8)",
+    "system": "engine",
+    "summary": "Each piston is pushed down by burning fuel and air. That force is the source of all the car's power, transferred through the rods to the crankshaft.",
+    "worksWith": ["connecting_rods", "crankshaft", "valves", "engine_block"],
+    "specs": [
+      { "label": "Bore", "value": "94 mm", "typical": true },
+      { "label": "Stroke", "value": "81 mm", "typical": true },
+      { "label": "Material", "value": "Forged alloy", "typical": true },
+      { "label": "Peak speed at redline", "value": "~25 m/s", "typical": true }
+    ],
+    "mountPos": [0, 0.52, 0.55],
+    "snapRadius": 0.22,
+    "explode": { "layer": 3, "vector": [0, 0.95, 0], "distance": 0.72 },
+    "removeFirst": ["cylinder_head_l", "cylinder_head_r"],
+    "blocks": ["connecting_rods"],
+    "enginePart": true,
+    "buried": true
+  },
+  {
+    "id": "connecting_rods",
+    "name": "Connecting rods (8)",
+    "system": "engine",
+    "summary": "Titanium H-beam links that join each reciprocating piston pin to the spinning crankshaft throws.",
+    "worksWith": ["pistons", "crankshaft", "engine_block"],
+    "specs": [
+      { "label": "Material", "value": "Forged titanium", "typical": true },
+      { "label": "Length", "value": "142 mm", "typical": true },
+      { "label": "Profile", "value": "H-beam", "typical": true },
+      { "label": "Mass each", "value": "~410 g", "typical": true }
+    ],
+    "mountPos": [0, 0.44, 0.55],
+    "snapRadius": 0.2,
+    "explode": { "layer": 4, "vector": [0, 0.5, 0], "distance": 0.52 },
+    "removeFirst": ["pistons", "oil_sump"],
+    "blocks": ["crankshaft"],
+    "enginePart": true,
+    "buried": true
+  },
+  {
+    "id": "camshafts_l",
+    "name": "Left camshafts (2)",
+    "system": "engine",
+    "summary": "Twin overhead shafts rotating at half crankshaft speed, using precision egg-shaped lobes to open the left bank's valves.",
+    "worksWith": ["cylinder_head_l", "valves", "cam_cover_l", "crankshaft"],
+    "specs": [
+      { "label": "Drive ratio", "value": "0.5× crank speed", "typical": true },
+      { "label": "Config", "value": "DOHC (intake + exhaust)", "typical": true },
+      { "label": "Phasing", "value": "Dual VVT", "typical": true },
+      { "label": "Material", "value": "Chilled ductile iron", "typical": true }
+    ],
+    "mountPos": [-0.26, 0.67, 0.55],
+    "snapRadius": 0.18,
+    "explode": { "layer": 2, "vector": [-0.75, 0.68, 0], "distance": 0.98 },
+    "removeFirst": ["cam_cover_l"],
+    "blocks": ["cylinder_head_l"],
+    "enginePart": true,
+    "buried": true
+  },
+  {
+    "id": "camshafts_r",
+    "name": "Right camshafts (2)",
+    "system": "engine",
+    "summary": "Twin overhead shafts spinning at half engine speed to time intake and exhaust valve lift across the right cylinder bank.",
+    "worksWith": ["cylinder_head_r", "valves", "cam_cover_r", "crankshaft"],
+    "specs": [
+      { "label": "Drive ratio", "value": "0.5× crank speed", "typical": true },
+      { "label": "Config", "value": "DOHC (intake + exhaust)", "typical": true },
+      { "label": "Phasing", "value": "Dual VVT", "typical": true },
+      { "label": "Material", "value": "Chilled ductile iron", "typical": true }
+    ],
+    "mountPos": [0.26, 0.67, 0.55],
+    "snapRadius": 0.18,
+    "explode": { "layer": 2, "vector": [0.75, 0.68, 0], "distance": 0.98 },
+    "removeFirst": ["cam_cover_r"],
+    "blocks": ["cylinder_head_r"],
+    "enginePart": true,
+    "buried": true
+  },
+  {
+    "id": "valves",
+    "name": "Intake & exhaust valves (16)",
+    "system": "engine",
+    "summary": "Poppet valves that snap open and shut in sync with the 720-degree four-stroke cycle to breathe fresh air in and vent hot exhaust.",
+    "worksWith": ["camshafts_l", "camshafts_r", "cylinder_head_l", "cylinder_head_r", "pistons"],
+    "specs": [
+      { "label": "Intake material", "value": "Titanium", "typical": true },
+      { "label": "Exhaust material", "value": "Sodium-filled alloy", "typical": true },
+      { "label": "Max lift", "value": "12.4 mm", "typical": true },
+      { "label": "Cycle", "value": "720° 4-stroke", "typical": true }
+    ],
+    "mountPos": [0, 0.58, 0.55],
+    "snapRadius": 0.2,
+    "explode": { "layer": 3, "vector": [0, 0.88, 0], "distance": 0.92 },
+    "removeFirst": ["cylinder_head_l", "cylinder_head_r"],
+    "blocks": [],
+    "enginePart": true,
+    "buried": true
+  },
+  {
+    "id": "oil_sump",
+    "name": "Dry-sump oil pan",
+    "system": "engine",
+    "summary": "A shallow baffled collector bolted beneath the engine block that scavenges oil under high cornering G-forces so the engine sits lower.",
+    "worksWith": ["engine_block", "crankshaft"],
+    "specs": [
+      { "label": "System", "value": "Multi-stage dry sump", "typical": true },
+      { "label": "Capacity", "value": "9.5 L remote tank", "typical": true },
+      { "label": "Material", "value": "Cast aluminum", "typical": true },
+      { "label": "Benefit", "value": "Lower center of gravity", "typical": true }
+    ],
+    "mountPos": [0, 0.24, 0.55],
+    "snapRadius": 0.22,
+    "explode": { "layer": 2, "vector": [0, -1, 0], "distance": 0.45 },
+    "removeFirst": ["carbon_floor"],
+    "blocks": ["connecting_rods"],
+    "enginePart": false,
+    "buried": true
+  },
+  {
+    "id": "intake_plenum",
+    "name": "Intake plenum and throttles",
+    "system": "intake_exhaust",
+    "summary": "A tuned airbox perched in the V-valley with eight equal-length runners and electronic throttles that feed pressurized air to every cylinder.",
+    "worksWith": ["cylinder_head_l", "cylinder_head_r", "cam_cover_l", "cam_cover_r"],
+    "specs": [
+      { "label": "Throttles", "value": "Dual drive-by-wire", "typical": true },
+      { "label": "Runners", "value": "8 equal-length", "typical": true },
+      { "label": "Material", "value": "Carbon / cast alloy", "typical": true },
+      { "label": "Airflow", "value": "~620 g/s peak", "typical": true }
+    ],
+    "mountPos": [0, 0.84, 0.55],
+    "snapRadius": 0.24,
+    "explode": { "layer": 1, "vector": [0, 1, 0], "distance": 0.85 },
+    "removeFirst": [],
+    "blocks": ["cam_cover_l", "cam_cover_r"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "exhaust_headers_l",
+    "name": "Left exhaust headers",
+    "system": "intake_exhaust",
+    "summary": "Equal-length 4-into-1 tubular manifold that merges exhaust pulses from the left bank to boost scavenging and produce a crisp V8 howl.",
+    "worksWith": ["cylinder_head_l", "silencer_tailpipes"],
+    "specs": [
+      { "label": "Config", "value": "4-into-1 equal length", "typical": true },
+      { "label": "Material", "value": "Inconel / stainless", "typical": true },
+      { "label": "Gas temp", "value": "Up to 920 °C", "typical": true },
+      { "label": "Wall thickness", "value": "1.2 mm", "typical": true }
+    ],
+    "mountPos": [-0.46, 0.44, 0.72],
+    "snapRadius": 0.24,
+    "explode": { "layer": 2, "vector": [-0.92, -0.1, 0.35], "distance": 0.95 },
+    "removeFirst": ["silencer_tailpipes"],
+    "blocks": ["cylinder_head_l"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "exhaust_headers_r",
+    "name": "Right exhaust headers",
+    "system": "intake_exhaust",
+    "summary": "Tuned 4-into-1 primary tubes collecting exhaust gas from the right cylinder bank and channeling it rearward into the silencer.",
+    "worksWith": ["cylinder_head_r", "silencer_tailpipes"],
+    "specs": [
+      { "label": "Config", "value": "4-into-1 equal length", "typical": true },
+      { "label": "Material", "value": "Inconel / stainless", "typical": true },
+      { "label": "Gas temp", "value": "Up to 920 °C", "typical": true },
+      { "label": "Wall thickness", "value": "1.2 mm", "typical": true }
+    ],
+    "mountPos": [0.46, 0.44, 0.72],
+    "snapRadius": 0.24,
+    "explode": { "layer": 2, "vector": [0.92, -0.1, 0.35], "distance": 0.95 },
+    "removeFirst": ["silencer_tailpipes"],
+    "blocks": ["cylinder_head_r"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "silencer_tailpipes",
+    "name": "Silencer and tailpipes",
+    "system": "intake_exhaust",
+    "summary": "Valved titanium rear muffler box and quad tailpipes that quiet cruising noise while opening straight-through under full throttle.",
+    "worksWith": ["exhaust_headers_l", "exhaust_headers_r", "transaxle"],
+    "specs": [
+      { "label": "Tips", "value": "Quad 95 mm", "typical": true },
+      { "label": "Material", "value": "Titanium alloy", "typical": true },
+      { "label": "Bypass", "value": "Active exhaust valves", "typical": true },
+      { "label": "Weight", "value": "~11 kg", "typical": true }
+    ],
+    "mountPos": [0, 0.40, 1.82],
+    "snapRadius": 0.26,
+    "explode": { "layer": 1, "vector": [0, 0.1, 1], "distance": 1.05 },
+    "removeFirst": [],
+    "blocks": ["exhaust_headers_l", "exhaust_headers_r", "transaxle"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "flywheel",
+    "name": "Lightweight flywheel",
+    "system": "drivetrain",
+    "summary": "A machined steel disc bolted to the rear of the crankshaft that smooths firing pulses and gives the starter ring gear a surface to crank.",
+    "worksWith": ["crankshaft", "clutch", "alternator_starter"],
+    "specs": [
+      { "label": "Mass", "value": "~4.8 kg", "typical": true },
+      { "label": "Diameter", "value": "240 mm", "typical": true },
+      { "label": "Material", "value": "Chromoly steel", "typical": true },
+      { "label": "Inertia", "value": "Ultra-low for fast revs", "typical": true }
+    ],
+    "mountPos": [0, 0.36, 0.94],
+    "snapRadius": 0.2,
+    "explode": { "layer": 3, "vector": [0, 0.05, 1], "distance": 0.6 },
+    "removeFirst": ["clutch"],
+    "blocks": ["crankshaft"],
+    "enginePart": true,
+    "buried": true
+  },
+  {
+    "id": "clutch",
+    "name": "Twin-plate clutch",
+    "system": "drivetrain",
+    "summary": "Compact dual-disc friction pack that couples the spinning engine to the gearbox and handles rapid shifts without slipping.",
+    "worksWith": ["flywheel", "transaxle"],
+    "specs": [
+      { "label": "Type", "value": "Dual-clutch / twin-plate", "typical": true },
+      { "label": "Torque rating", "value": "750 Nm", "typical": true },
+      { "label": "Shift time", "value": "< 50 ms", "typical": true },
+      { "label": "Cooling", "value": "Oil-bathed", "typical": true }
+    ],
+    "mountPos": [0, 0.36, 1.02],
+    "snapRadius": 0.2,
+    "explode": { "layer": 2, "vector": [0, 0.08, 1], "distance": 0.85 },
+    "removeFirst": ["transaxle"],
+    "blocks": ["flywheel"],
+    "enginePart": true,
+    "buried": true
+  },
+  {
+    "id": "transaxle",
+    "name": "7-speed transaxle",
+    "system": "drivetrain",
+    "summary": "Combines the 7-speed gearbox and final-drive housing behind the mid-mounted V8 to keep weight centered between the axles.",
+    "worksWith": ["clutch", "differential", "half_shaft_rl", "half_shaft_rr"],
+    "specs": [
+      { "label": "Gears", "value": "7 forward + reverse", "typical": true },
+      { "label": "Casing", "value": "Ribbed cast aluminum", "typical": true },
+      { "label": "Layout", "value": "Longitudinal transaxle", "typical": true },
+      { "label": "Weight", "value": "~78 kg", "typical": true }
+    ],
+    "mountPos": [0, 0.38, 1.35],
+    "snapRadius": 0.28,
+    "explode": { "layer": 2, "vector": [0, 0.12, 1], "distance": 0.95 },
+    "removeFirst": ["silencer_tailpipes", "half_shaft_rl", "half_shaft_rr"],
+    "blocks": ["clutch", "differential"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "differential",
+    "name": "Limited-slip differential",
+    "system": "drivetrain",
+    "summary": "Splits engine torque between the rear wheels while allowing them to turn at different speeds in corners without spinning the inside tyre.",
+    "worksWith": ["transaxle", "half_shaft_rl", "half_shaft_rr"],
+    "specs": [
+      { "label": "Type", "value": "Electronically controlled LSD", "typical": true },
+      { "label": "Locking range", "value": "0–100% variable", "typical": true },
+      { "label": "Final drive", "value": "3.62 : 1", "typical": true },
+      { "label": "Response", "value": "< 15 ms", "typical": true }
+    ],
+    "mountPos": [0, 0.35, 1.325],
+    "snapRadius": 0.22,
+    "explode": { "layer": 3, "vector": [0, -0.5, 0.85], "distance": 0.7 },
+    "removeFirst": ["transaxle"],
+    "blocks": [],
+    "enginePart": false,
+    "buried": true
+  },
+  {
+    "id": "half_shaft_rl",
+    "name": "Rear left half-shaft",
+    "system": "drivetrain",
+    "summary": "Hardened steel axle with constant-velocity joints that delivers torque from the differential to the rear left wheel hub as the suspension moves.",
+    "worksWith": ["differential", "transaxle", "upright_rl"],
+    "specs": [
+      { "label": "Joints", "value": "Inner tripod + outer CV", "typical": true },
+      { "label": "Material", "value": "300M alloy steel", "typical": true },
+      { "label": "Max angle", "value": "24° articulation", "typical": true },
+      { "label": "Boots", "value": "High-temp silicone", "typical": true }
+    ],
+    "mountPos": [-0.45, 0.35, 1.325],
+    "snapRadius": 0.2,
+    "explode": { "layer": 2, "vector": [-0.95, 0, 0.2], "distance": 0.65 },
+    "removeFirst": ["wheel_rl"],
+    "blocks": ["transaxle"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "half_shaft_rr",
+    "name": "Rear right half-shaft",
+    "system": "drivetrain",
+    "summary": "Drives the rear right hub from the transaxle differential through flexible constant-velocity joints.",
+    "worksWith": ["differential", "transaxle", "upright_rr"],
+    "specs": [
+      { "label": "Joints", "value": "Inner tripod + outer CV", "typical": true },
+      { "label": "Material", "value": "300M alloy steel", "typical": true },
+      { "label": "Max angle", "value": "24° articulation", "typical": true },
+      { "label": "Boots", "value": "High-temp silicone", "typical": true }
+    ],
+    "mountPos": [0.45, 0.35, 1.325],
+    "snapRadius": 0.2,
+    "explode": { "layer": 2, "vector": [0.95, 0, 0.2], "distance": 0.65 },
+    "removeFirst": ["wheel_rr"],
+    "blocks": ["transaxle"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "wishbones_fl",
+    "name": "Front left double wishbones",
+    "system": "suspension",
+    "summary": "Upper and lower forged aluminum A-arms that locate the front left wheel and control camber gain during hard cornering.",
+    "worksWith": ["upright_fl", "coilover_fl", "spaceframe"],
+    "specs": [
+      { "label": "Geometry", "value": "Unequal-length A-arms", "typical": true },
+      { "label": "Material", "value": "Forged aluminum", "typical": true },
+      { "label": "Bushings", "value": "Spherical motorsport", "typical": true },
+      { "label": "Camber", "value": "-1.5° static", "typical": true }
+    ],
+    "mountPos": [-0.58, 0.34, -1.325],
+    "snapRadius": 0.22,
+    "explode": { "layer": 3, "vector": [-1, 0, -0.2], "distance": 0.65 },
+    "removeFirst": ["upright_fl"],
+    "blocks": [],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "wishbones_fr",
+    "name": "Front right double wishbones",
+    "system": "suspension",
+    "summary": "Twin A-arms connecting the front right upright to the chassis, keeping the tyre contact patch flat over bumps.",
+    "worksWith": ["upright_fr", "coilover_fr", "spaceframe"],
+    "specs": [
+      { "label": "Geometry", "value": "Unequal-length A-arms", "typical": true },
+      { "label": "Material", "value": "Forged aluminum", "typical": true },
+      { "label": "Bushings", "value": "Spherical motorsport", "typical": true },
+      { "label": "Camber", "value": "-1.5° static", "typical": true }
+    ],
+    "mountPos": [0.58, 0.34, -1.325],
+    "snapRadius": 0.22,
+    "explode": { "layer": 3, "vector": [1, 0, -0.2], "distance": 0.65 },
+    "removeFirst": ["upright_fr"],
+    "blocks": [],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "wishbones_rl",
+    "name": "Rear left double wishbones",
+    "system": "suspension",
+    "summary": "Heavy-duty rear A-arms engineered to resist squat under acceleration while keeping rear left toe angles razor-sharp.",
+    "worksWith": ["upright_rl", "coilover_rl", "spaceframe"],
+    "specs": [
+      { "label": "Geometry", "value": "Double wishbone + toe link", "typical": true },
+      { "label": "Material", "value": "Forged aluminum", "typical": true },
+      { "label": "Bushings", "value": "Spherical motorsport", "typical": true },
+      { "label": "Camber", "value": "-2.0° static", "typical": true }
+    ],
+    "mountPos": [-0.58, 0.34, 1.325],
+    "snapRadius": 0.22,
+    "explode": { "layer": 3, "vector": [-1, 0, 0.2], "distance": 0.65 },
+    "removeFirst": ["upright_rl"],
+    "blocks": [],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "wishbones_rr",
+    "name": "Rear right double wishbones",
+    "system": "suspension",
+    "summary": "Forged rear right control arms anchoring the wheel hub to the rear subframe under lateral and braking loads.",
+    "worksWith": ["upright_rr", "coilover_rr", "spaceframe"],
+    "specs": [
+      { "label": "Geometry", "value": "Double wishbone + toe link", "typical": true },
+      { "label": "Material", "value": "Forged aluminum", "typical": true },
+      { "label": "Bushings", "value": "Spherical motorsport", "typical": true },
+      { "label": "Camber", "value": "-2.0° static", "typical": true }
+    ],
+    "mountPos": [0.58, 0.34, 1.325],
+    "snapRadius": 0.22,
+    "explode": { "layer": 3, "vector": [1, 0, 0.2], "distance": 0.65 },
+    "removeFirst": ["upright_rr"],
+    "blocks": [],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "coilover_fl",
+    "name": "Front left coilover",
+    "system": "suspension",
+    "summary": "Coaxial coil spring and adaptive hydraulic damper that absorbs front left road impacts and controls body roll.",
+    "worksWith": ["wishbones_fl", "spaceframe"],
+    "specs": [
+      { "label": "Spring rate", "value": "140 N/mm", "typical": true },
+      { "label": "Damper", "value": "Magnetorheological", "typical": true },
+      { "label": "Travel", "value": "110 mm", "typical": true },
+      { "label": "Adjust", "value": "Ride-height threaded", "typical": true }
+    ],
+    "mountPos": [-0.62, 0.56, -1.325],
+    "snapRadius": 0.2,
+    "explode": { "layer": 2, "vector": [-0.45, 0.9, -0.2], "distance": 0.72 },
+    "removeFirst": ["wheel_fl"],
+    "blocks": [],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "coilover_fr",
+    "name": "Front right coilover",
+    "system": "suspension",
+    "summary": "Adaptive spring-damper unit supporting the front right corner and adjusting damping stiffness in milliseconds.",
+    "worksWith": ["wishbones_fr", "spaceframe"],
+    "specs": [
+      { "label": "Spring rate", "value": "140 N/mm", "typical": true },
+      { "label": "Damper", "value": "Magnetorheological", "typical": true },
+      { "label": "Travel", "value": "110 mm", "typical": true },
+      { "label": "Adjust", "value": "Ride-height threaded", "typical": true }
+    ],
+    "mountPos": [0.62, 0.56, -1.325],
+    "snapRadius": 0.2,
+    "explode": { "layer": 2, "vector": [0.45, 0.9, -0.2], "distance": 0.72 },
+    "removeFirst": ["wheel_fr"],
+    "blocks": [],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "coilover_rl",
+    "name": "Rear left coilover",
+    "system": "suspension",
+    "summary": "Stiffer rear spring and electronically valved damper tuned to support the mid-mounted V8 mass over the rear left wheel.",
+    "worksWith": ["wishbones_rl", "spaceframe"],
+    "specs": [
+      { "label": "Spring rate", "value": "185 N/mm", "typical": true },
+      { "label": "Damper", "value": "Magnetorheological", "typical": true },
+      { "label": "Travel", "value": "115 mm", "typical": true },
+      { "label": "Adjust", "value": "Ride-height threaded", "typical": true }
+    ],
+    "mountPos": [-0.64, 0.56, 1.325],
+    "snapRadius": 0.2,
+    "explode": { "layer": 2, "vector": [-0.45, 0.9, 0.2], "distance": 0.72 },
+    "removeFirst": ["wheel_rl"],
+    "blocks": [],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "coilover_rr",
+    "name": "Rear right coilover",
+    "system": "suspension",
+    "summary": "Rear right coil spring and adaptive shock absorber controlling traction and pitch under hard acceleration.",
+    "worksWith": ["wishbones_rr", "spaceframe"],
+    "specs": [
+      { "label": "Spring rate", "value": "185 N/mm", "typical": true },
+      { "label": "Damper", "value": "Magnetorheological", "typical": true },
+      { "label": "Travel", "value": "115 mm", "typical": true },
+      { "label": "Adjust", "value": "Ride-height threaded", "typical": true }
+    ],
+    "mountPos": [0.64, 0.56, 1.325],
+    "snapRadius": 0.2,
+    "explode": { "layer": 2, "vector": [0.45, 0.9, 0.2], "distance": 0.72 },
+    "removeFirst": ["wheel_rr"],
+    "blocks": [],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "upright_fl",
+    "name": "Front left upright and hub",
+    "system": "suspension",
+    "summary": "CNC-machined aluminum carrier that holds the front left wheel bearing, brake caliper mounts, and steering tie-rod arm.",
+    "worksWith": ["wishbones_fl", "brake_disc_fl", "brake_caliper_fl", "steering_rack"],
+    "specs": [
+      { "label": "Material", "value": "7075-T6 billet", "typical": true },
+      { "label": "Bearing", "value": "Dual angular-contact", "typical": true },
+      { "label": "Stud pattern", "value": "Center-lock", "typical": true },
+      { "label": "Mass", "value": "~2.6 kg", "typical": true }
+    ],
+    "mountPos": [-0.74, 0.35, -1.325],
+    "snapRadius": 0.2,
+    "explode": { "layer": 2, "vector": [-1, 0, -0.15], "distance": 0.78 },
+    "removeFirst": ["brake_disc_fl"],
+    "blocks": ["wishbones_fl"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "upright_fr",
+    "name": "Front right upright and hub",
+    "system": "suspension",
+    "summary": "Pivoting hub carrier linking the front right wishbones, steering arm, and wheel bearing.",
+    "worksWith": ["wishbones_fr", "brake_disc_fr", "brake_caliper_fr", "steering_rack"],
+    "specs": [
+      { "label": "Material", "value": "7075-T6 billet", "typical": true },
+      { "label": "Bearing", "value": "Dual angular-contact", "typical": true },
+      { "label": "Stud pattern", "value": "Center-lock", "typical": true },
+      { "label": "Mass", "value": "~2.6 kg", "typical": true }
+    ],
+    "mountPos": [0.74, 0.35, -1.325],
+    "snapRadius": 0.2,
+    "explode": { "layer": 2, "vector": [1, 0, -0.15], "distance": 0.78 },
+    "removeFirst": ["brake_disc_fr"],
+    "blocks": ["wishbones_fr"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "upright_rl",
+    "name": "Rear left upright and hub",
+    "system": "suspension",
+    "summary": "Structural rear hub carrier transferring drive torque from the half-shaft and braking torque from the caliper into the suspension.",
+    "worksWith": ["wishbones_rl", "brake_disc_rl", "brake_caliper_rl", "half_shaft_rl"],
+    "specs": [
+      { "label": "Material", "value": "7075-T6 billet", "typical": true },
+      { "label": "Bearing", "value": "High-load sealed hub", "typical": true },
+      { "label": "Stud pattern", "value": "Center-lock", "typical": true },
+      { "label": "Mass", "value": "~2.9 kg", "typical": true }
+    ],
+    "mountPos": [-0.76, 0.35, 1.325],
+    "snapRadius": 0.2,
+    "explode": { "layer": 2, "vector": [-1, 0, 0.15], "distance": 0.78 },
+    "removeFirst": ["brake_disc_rl"],
+    "blocks": ["wishbones_rl"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "upright_rr",
+    "name": "Rear right upright and hub",
+    "system": "suspension",
+    "summary": "Houses the rear right wheel bearing and splined axle hub while anchoring the rear caliper and wishbones.",
+    "worksWith": ["wishbones_rr", "brake_disc_rr", "brake_caliper_rr", "half_shaft_rr"],
+    "specs": [
+      { "label": "Material", "value": "7075-T6 billet", "typical": true },
+      { "label": "Bearing", "value": "High-load sealed hub", "typical": true },
+      { "label": "Stud pattern", "value": "Center-lock", "typical": true },
+      { "label": "Mass", "value": "~2.9 kg", "typical": true }
+    ],
+    "mountPos": [0.76, 0.35, 1.325],
+    "snapRadius": 0.2,
+    "explode": { "layer": 2, "vector": [1, 0, 0.15], "distance": 0.78 },
+    "removeFirst": ["brake_disc_rr"],
+    "blocks": ["wishbones_rr"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "brake_disc_fl",
+    "name": "Front left brake disc",
+    "system": "brakes",
+    "summary": "Cross-drilled carbon-ceramic rotor that turns the car's kinetic energy into heat when clamped by the brake pads.",
+    "worksWith": ["brake_caliper_fl", "upright_fl", "wheel_fl"],
+    "specs": [
+      { "label": "Diameter", "value": "398 mm", "typical": true },
+      { "label": "Material", "value": "Carbon-ceramic (CCM)", "typical": true },
+      { "label": "Thickness", "value": "38 mm vented", "typical": true },
+      { "label": "Peak temp", "value": "> 900 °C fade-free", "typical": true }
+    ],
+    "mountPos": [-0.80, 0.35, -1.325],
+    "snapRadius": 0.2,
+    "explode": { "layer": 2, "vector": [-1, 0, -0.12], "distance": 1.05 },
+    "removeFirst": ["wheel_fl", "brake_caliper_fl"],
+    "blocks": ["upright_fl"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "brake_disc_fr",
+    "name": "Front right brake disc",
+    "system": "brakes",
+    "summary": "Vented carbon-ceramic front rotor offering massive stopping power with half the unsprung weight of cast iron.",
+    "worksWith": ["brake_caliper_fr", "upright_fr", "wheel_fr"],
+    "specs": [
+      { "label": "Diameter", "value": "398 mm", "typical": true },
+      { "label": "Material", "value": "Carbon-ceramic (CCM)", "typical": true },
+      { "label": "Thickness", "value": "38 mm vented", "typical": true },
+      { "label": "Peak temp", "value": "> 900 °C fade-free", "typical": true }
+    ],
+    "mountPos": [0.80, 0.35, -1.325],
+    "snapRadius": 0.2,
+    "explode": { "layer": 2, "vector": [1, 0, -0.12], "distance": 1.05 },
+    "removeFirst": ["wheel_fr", "brake_caliper_fr"],
+    "blocks": ["upright_fr"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "brake_disc_rl",
+    "name": "Rear left brake disc",
+    "system": "brakes",
+    "summary": "Cross-drilled rear carbon-ceramic rotor balanced for mid-engine rear weight bias during heavy threshold braking.",
+    "worksWith": ["brake_caliper_rl", "upright_rl", "wheel_rl"],
+    "specs": [
+      { "label": "Diameter", "value": "360 mm", "typical": true },
+      { "label": "Material", "value": "Carbon-ceramic (CCM)", "typical": true },
+      { "label": "Thickness", "value": "32 mm vented", "typical": true },
+      { "label": "Peak temp", "value": "> 850 °C fade-free", "typical": true }
+    ],
+    "mountPos": [-0.82, 0.35, 1.325],
+    "snapRadius": 0.2,
+    "explode": { "layer": 2, "vector": [-1, 0, 0.12], "distance": 1.05 },
+    "removeFirst": ["wheel_rl", "brake_caliper_rl"],
+    "blocks": ["upright_rl"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "brake_disc_rr",
+    "name": "Rear right brake disc",
+    "system": "brakes",
+    "summary": "Rear right ventilated carbon-ceramic disc bolted to an anodized aluminum hat on the wheel hub.",
+    "worksWith": ["brake_caliper_rr", "upright_rr", "wheel_rr"],
+    "specs": [
+      { "label": "Diameter", "value": "360 mm", "typical": true },
+      { "label": "Material", "value": "Carbon-ceramic (CCM)", "typical": true },
+      { "label": "Thickness", "value": "32 mm vented", "typical": true },
+      { "label": "Peak temp", "value": "> 850 °C fade-free", "typical": true }
+    ],
+    "mountPos": [0.82, 0.35, 1.325],
+    "snapRadius": 0.2,
+    "explode": { "layer": 2, "vector": [1, 0, 0.12], "distance": 1.05 },
+    "removeFirst": ["wheel_rr", "brake_caliper_rr"],
+    "blocks": ["upright_rr"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "brake_caliper_fl",
+    "name": "Front left brake caliper",
+    "system": "brakes",
+    "summary": "Monobloc aluminum caliper with opposed hydraulic pistons that squeeze high-friction pads against the front left disc.",
+    "worksWith": ["brake_disc_fl", "upright_fl"],
+    "specs": [
+      { "label": "Pistons", "value": "6-piston monobloc", "typical": true },
+      { "label": "Material", "value": "Forged aluminum", "typical": true },
+      { "label": "Fluid", "value": "DOT 4 motorsport", "typical": true },
+      { "label": "Finish", "value": "High-temp anodized", "typical": true }
+    ],
+    "mountPos": [-0.80, 0.42, -1.18],
+    "snapRadius": 0.18,
+    "explode": { "layer": 1, "vector": [-0.88, 0.42, 0.15], "distance": 1.15 },
+    "removeFirst": ["wheel_fl"],
+    "blocks": ["brake_disc_fl"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "brake_caliper_fr",
+    "name": "Front right brake caliper",
+    "system": "brakes",
+    "summary": "Fixed 6-piston monobloc caliper delivering crisp pedal feel and even pad wear across the front right rotor.",
+    "worksWith": ["brake_disc_fr", "upright_fr"],
+    "specs": [
+      { "label": "Pistons", "value": "6-piston monobloc", "typical": true },
+      { "label": "Material", "value": "Forged aluminum", "typical": true },
+      { "label": "Fluid", "value": "DOT 4 motorsport", "typical": true },
+      { "label": "Finish", "value": "High-temp anodized", "typical": true }
+    ],
+    "mountPos": [0.80, 0.42, -1.18],
+    "snapRadius": 0.18,
+    "explode": { "layer": 1, "vector": [0.88, 0.42, 0.15], "distance": 1.15 },
+    "removeFirst": ["wheel_fr"],
+    "blocks": ["brake_disc_fr"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "brake_caliper_rl",
+    "name": "Rear left brake caliper",
+    "system": "brakes",
+    "summary": "4-piston aluminum caliper clamping the rear left rotor; must be unbolted before the brake disc can slide off the hub.",
+    "worksWith": ["brake_disc_rl", "upright_rl"],
+    "specs": [
+      { "label": "Pistons", "value": "4-piston monobloc", "typical": true },
+      { "label": "Material", "value": "Forged aluminum", "typical": true },
+      { "label": "Fluid", "value": "DOT 4 motorsport", "typical": true },
+      { "label": "Finish", "value": "High-temp anodized", "typical": true }
+    ],
+    "mountPos": [-0.82, 0.42, 1.18],
+    "snapRadius": 0.18,
+    "explode": { "layer": 1, "vector": [-0.88, 0.42, -0.15], "distance": 1.15 },
+    "removeFirst": ["wheel_rl"],
+    "blocks": ["brake_disc_rl"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "brake_caliper_rr",
+    "name": "Rear right brake caliper",
+    "system": "brakes",
+    "summary": "Opposed 4-piston rear caliper sized to keep rear brake lockup balanced under 1.3 G deceleration.",
+    "worksWith": ["brake_disc_rr", "upright_rr"],
+    "specs": [
+      { "label": "Pistons", "value": "4-piston monobloc", "typical": true },
+      { "label": "Material", "value": "Forged aluminum", "typical": true },
+      { "label": "Fluid", "value": "DOT 4 motorsport", "typical": true },
+      { "label": "Finish", "value": "High-temp anodized", "typical": true }
+    ],
+    "mountPos": [0.82, 0.42, 1.18],
+    "snapRadius": 0.18,
+    "explode": { "layer": 1, "vector": [0.88, 0.42, -0.15], "distance": 1.15 },
+    "removeFirst": ["wheel_rr"],
+    "blocks": ["brake_disc_rr"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "wheel_fl",
+    "name": "Front left wheel",
+    "system": "wheels",
+    "summary": "20-inch forged multi-spoke alloy rim wrapped in an ultra-high-performance radial tyre for sharp turn-in.",
+    "worksWith": ["brake_disc_fl", "upright_fl"],
+    "specs": [
+      { "label": "Size", "value": "20 × 9.0 in", "typical": true },
+      { "label": "Tyre", "value": "245/35 ZR20", "typical": true },
+      { "label": "Construction", "value": "Monoblock forged", "typical": true },
+      { "label": "Hub", "value": "Center-lock nut", "typical": true }
+    ],
+    "mountPos": [-0.88, 0.35, -1.325],
+    "snapRadius": 0.28,
+    "explode": { "layer": 1, "vector": [-1, 0, -0.15], "distance": 1.45 },
+    "removeFirst": [],
+    "blocks": ["brake_caliper_fl", "brake_disc_fl", "coilover_fl"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "wheel_fr",
+    "name": "Front right wheel",
+    "system": "wheels",
+    "summary": "Lightweight forged front wheel and low-profile tyre minimizing rotational inertia and steering effort.",
+    "worksWith": ["brake_disc_fr", "upright_fr"],
+    "specs": [
+      { "label": "Size", "value": "20 × 9.0 in", "typical": true },
+      { "label": "Tyre", "value": "245/35 ZR20", "typical": true },
+      { "label": "Construction", "value": "Monoblock forged", "typical": true },
+      { "label": "Hub", "value": "Center-lock nut", "typical": true }
+    ],
+    "mountPos": [0.88, 0.35, -1.325],
+    "snapRadius": 0.28,
+    "explode": { "layer": 1, "vector": [1, 0, -0.15], "distance": 1.45 },
+    "removeFirst": [],
+    "blocks": ["brake_caliper_fr", "brake_disc_fr", "coilover_fr"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "wheel_rl",
+    "name": "Rear left wheel",
+    "system": "wheels",
+    "summary": "Deep-dish 20-inch forged rear wheel fitted with a wide 305-section tyre to put V8 power cleanly to the tarmac.",
+    "worksWith": ["brake_disc_rl", "upright_rl", "half_shaft_rl"],
+    "specs": [
+      { "label": "Size", "value": "20 × 11.5 in", "typical": true },
+      { "label": "Tyre", "value": "305/30 ZR20", "typical": true },
+      { "label": "Construction", "value": "Monoblock forged", "typical": true },
+      { "label": "Hub", "value": "Center-lock nut", "typical": true }
+    ],
+    "mountPos": [-0.90, 0.35, 1.325],
+    "snapRadius": 0.28,
+    "explode": { "layer": 1, "vector": [-1, 0, 0.15], "distance": 1.45 },
+    "removeFirst": [],
+    "blocks": ["brake_caliper_rl", "brake_disc_rl", "coilover_rl", "half_shaft_rl"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "wheel_rr",
+    "name": "Rear right wheel",
+    "system": "wheels",
+    "summary": "Wide rear forged alloy wheel and semi-slick compound tyre engineered for maximum corner-exit grip.",
+    "worksWith": ["brake_disc_rr", "upright_rr", "half_shaft_rr"],
+    "specs": [
+      { "label": "Size", "value": "20 × 11.5 in", "typical": true },
+      { "label": "Tyre", "value": "305/30 ZR20", "typical": true },
+      { "label": "Construction", "value": "Monoblock forged", "typical": true },
+      { "label": "Hub", "value": "Center-lock nut", "typical": true }
+    ],
+    "mountPos": [0.90, 0.35, 1.325],
+    "snapRadius": 0.28,
+    "explode": { "layer": 1, "vector": [1, 0, 0.15], "distance": 1.45 },
+    "removeFirst": [],
+    "blocks": ["brake_caliper_rr", "brake_disc_rr", "coilover_rr", "half_shaft_rr"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "steering_rack",
+    "name": "Steering rack and tie rods",
+    "system": "steering",
+    "summary": "Quick-ratio rack-and-pinion unit that converts steering column rotation into left-right push-pull motion at both front uprights.",
+    "worksWith": ["steering_column", "upright_fl", "upright_fr"],
+    "specs": [
+      { "label": "Ratio", "value": "11.8 : 1 quick", "typical": true },
+      { "label": "Lock-to-lock", "value": "2.0 turns", "typical": true },
+      { "label": "Assist", "value": "Electro-hydraulic", "typical": true },
+      { "label": "Mount", "value": "Solid-bolted bulkhead", "typical": true }
+    ],
+    "mountPos": [0, 0.30, -1.20],
+    "snapRadius": 0.24,
+    "explode": { "layer": 3, "vector": [0, -0.35, -0.95], "distance": 0.65 },
+    "removeFirst": ["steering_column"],
+    "blocks": [],
+    "enginePart": false,
+    "buried": true
+  },
+  {
+    "id": "steering_column",
+    "name": "Steering column and wheel",
+    "system": "steering",
+    "summary": "Collapsible shaft and flat-bottom carbon steering wheel with paddle shifters linking the driver's hands directly to the rack.",
+    "worksWith": ["steering_rack", "spaceframe"],
+    "specs": [
+      { "label": "Diameter", "value": "350 mm flat-bottom", "typical": true },
+      { "label": "Paddles", "value": "Column-mounted carbon", "typical": true },
+      { "label": "Safety", "value": "Collapsible energy-absorbing", "typical": true },
+      { "label": "Rim", "value": "Alcantara & carbon", "typical": true }
+    ],
+    "mountPos": [-0.36, 0.72, -0.78],
+    "snapRadius": 0.22,
+    "explode": { "layer": 2, "vector": [-0.25, 0.9, -0.3], "distance": 0.75 },
+    "removeFirst": [],
+    "blocks": ["steering_rack"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "radiators_lines",
+    "name": "Radiators and coolant lines",
+    "system": "cooling",
+    "summary": "Twin front aluminum heat exchangers connected by long sill-mounted pipes that carry hot coolant from the mid-mounted V8 forward to cool.",
+    "worksWith": ["engine_block", "spaceframe"],
+    "specs": [
+      { "label": "Cores", "value": "Twin brazed aluminum", "typical": true },
+      { "label": "Coolant vol.", "value": "~18 L", "typical": true },
+      { "label": "Operating temp", "value": "88–96 °C", "typical": true },
+      { "label": "Routing", "value": "Dual side-sill pipes", "typical": true }
+    ],
+    "mountPos": [0, 0.36, -1.72],
+    "snapRadius": 0.28,
+    "explode": { "layer": 2, "vector": [0, 0.2, -1], "distance": 0.95 },
+    "removeFirst": ["crash_structures"],
+    "blocks": ["engine_block"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "spaceframe",
+    "name": "Aluminum spaceframe",
+    "system": "chassis",
+    "summary": "Extruded and cast aluminum tubular skeleton that ties suspension pick-up points, cockpit safety cell, and mid-engine bay into a rigid unit.",
+    "worksWith": ["carbon_floor", "crash_structures", "engine_block"],
+    "specs": [
+      { "label": "Torsional rigidity", "value": "~38,000 Nm/deg", "typical": true },
+      { "label": "Material", "value": "6000-series aluminum", "typical": true },
+      { "label": "Mass", "value": "~215 kg bare", "typical": true },
+      { "label": "Wheelbase", "value": "2,650 mm", "typical": true }
+    ],
+    "mountPos": [0, 0.55, 0],
+    "snapRadius": 0.35,
+    "explode": { "layer": 4, "vector": [0, 0, 0], "distance": 0 },
+    "removeFirst": ["engine_block", "carbon_floor", "fuel_tank"],
+    "blocks": [],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "carbon_floor",
+    "name": "Carbon floor and firewall",
+    "system": "chassis",
+    "summary": "Flat carbon-fiber undertray and rear bulkhead that seal the cabin from engine heat while smoothing underbody airflow to the rear diffuser.",
+    "worksWith": ["spaceframe", "fuel_tank", "engine_block"],
+    "specs": [
+      { "label": "Material", "value": "Autoclave pre-preg CFRP", "typical": true },
+      { "label": "Core", "value": "Nomex honeycomb", "typical": true },
+      { "label": "Aero role", "value": "Ground-effect flat floor", "typical": true },
+      { "label": "Insulation", "value": "Gold-foil heat shield", "typical": true }
+    ],
+    "mountPos": [0, 0.16, 0],
+    "snapRadius": 0.32,
+    "explode": { "layer": 3, "vector": [0, -1, 0], "distance": 0.65 },
+    "removeFirst": [],
+    "blocks": ["spaceframe", "oil_sump"],
+    "enginePart": false,
+    "buried": true
+  },
+  {
+    "id": "crash_structures",
+    "name": "Front and rear crash structures",
+    "system": "chassis",
+    "summary": "Sacrificial energy-absorbing aluminum and carbon impact beams bolted to both ends of the spaceframe to protect the cabin in a collision.",
+    "worksWith": ["spaceframe", "radiators_lines"],
+    "specs": [
+      { "label": "Material", "value": "Honeycomb aluminum / CFRP", "typical": true },
+      { "label": "Mounting", "value": "Bolt-on replaceable", "typical": true },
+      { "label": "Function", "value": "Progressive crush zones", "typical": true },
+      { "label": "Weight", "value": "~14 kg pair", "typical": true }
+    ],
+    "mountPos": [0, 0.38, -1.98],
+    "snapRadius": 0.28,
+    "explode": { "layer": 1, "vector": [0, 0.05, -1], "distance": 0.95 },
+    "removeFirst": [],
+    "blocks": ["radiators_lines"],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "fuel_tank",
+    "name": "Fuel tank",
+    "system": "fuel_electrical",
+    "summary": "Baffled safety bladder mounted low behind the seats, keeping fuel mass near the car's center of gravity regardless of fuel level.",
+    "worksWith": ["spaceframe", "carbon_floor", "intake_plenum"],
+    "specs": [
+      { "label": "Capacity", "value": "78 L", "typical": true },
+      { "label": "Construction", "value": "Kevlar-reinforced cell", "typical": true },
+      { "label": "Pumps", "value": "Dual high-pressure in-tank", "typical": true },
+      { "label": "Position", "value": "Mid-chassis behind bulkhead", "typical": true }
+    ],
+    "mountPos": [0, 0.40, -0.08],
+    "snapRadius": 0.24,
+    "explode": { "layer": 2, "vector": [0, 0.9, -0.2], "distance": 0.85 },
+    "removeFirst": [],
+    "blocks": ["spaceframe"],
+    "enginePart": false,
+    "buried": true
+  },
+  {
+    "id": "battery",
+    "name": "Lithium starter battery",
+    "system": "fuel_electrical",
+    "summary": "Ultralight 12V lithium-iron-phosphate battery mounted low in the front bay to balance rear engine weight and power the starter.",
+    "worksWith": ["alternator_starter", "spaceframe"],
+    "specs": [
+      { "label": "Chemistry", "value": "LiFePO4 12V", "typical": true },
+      { "label": "Mass", "value": "~3.4 kg", "typical": true },
+      { "label": "Cranking", "value": "680 CCA", "typical": true },
+      { "label": "Location", "value": "Front luggage bulkhead", "typical": true }
+    ],
+    "mountPos": [-0.34, 0.38, -1.42],
+    "snapRadius": 0.18,
+    "explode": { "layer": 1, "vector": [-0.35, 0.9, -0.35], "distance": 0.72 },
+    "removeFirst": [],
+    "blocks": [],
+    "enginePart": false,
+    "buried": false
+  },
+  {
+    "id": "alternator_starter",
+    "name": "Alternator and starter motor",
+    "system": "fuel_electrical",
+    "summary": "High-torque gear-reduction starter to crank the V8 plus a belt-driven alternator that recharges the battery and feeds ECU electronics.",
+    "worksWith": ["battery", "flywheel", "engine_block"],
+    "specs": [
+      { "label": "Alternator", "value": "180 A brushless", "typical": true },
+      { "label": "Starter", "value": "1.8 kW planetary gear", "typical": true },
+      { "label": "Drive", "value": "Serpentine micro-V belt", "typical": true },
+      { "label": "Voltage", "value": "14.2 V regulated", "typical": true }
+    ],
+    "mountPos": [0.28, 0.34, 0.26],
+    "snapRadius": 0.18,
+    "explode": { "layer": 2, "vector": [0.85, -0.15, -0.45], "distance": 0.72 },
+    "removeFirst": [],
+    "blocks": ["engine_block"],
+    "enginePart": false,
+    "buried": true
+  }
+]
