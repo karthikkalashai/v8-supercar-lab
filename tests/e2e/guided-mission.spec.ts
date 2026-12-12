@@ -12,6 +12,13 @@ test('completes Guided Mission 1 (Replace rear left brake disc) via mouse + veri
   await page.goto('/');
   await expect(page.locator('#hud-fitted')).toHaveText('55 of 55 fitted');
 
+  // Verify first-visit Welcome Screen + 30-sec Gesture Tour renders and closes cleanly
+  await expect(page.locator('.welcome-modal')).toBeVisible();
+  await page.locator('#tut-start-tour-btn').click();
+  await expect(page.locator('.tut-gesture-card')).toHaveCount(2);
+  await page.locator('#tut-skip-btn').click();
+  await expect(page.locator('.tutorial-backdrop')).toBeHidden();
+
   // 1. Switch to Guided mode & start Mission 1: Replace rear left brake disc
   await page.locator('[data-mode="guided"]').click();
   await page.locator('[data-mission-id="rear_left_brake_disc"]').click();

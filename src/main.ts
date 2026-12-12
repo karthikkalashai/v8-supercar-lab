@@ -25,7 +25,7 @@ import { SystemsPanel } from './ui/systemsPanel';
 import { FocusCard } from './ui/focusCard';
 import { MissionPanel } from './ui/missionPanel';
 import { CameraCard } from './ui/cameraCard';
-import { TutorialModal } from './ui/tutorial';
+import { shouldShowWelcomeOnBoot, TutorialModal } from './ui/tutorial';
 import { AriaAnnouncer } from './ui/announcer';
 
 declare global {
@@ -285,8 +285,18 @@ function bootstrap(): void {
     onInspectPart: (partId) => controller.enterFocus(partId),
   });
 
-  // 3-Step Skippable Tutorial Modal & ARIA Live Announcer
-  new TutorialModal(hudRoot);
+  // Welcome Screen + 30-sec Skippable Gesture Tutorial & ARIA Live Announcer
+  if (shouldShowWelcomeOnBoot(isSimModeEnabled())) {
+    store.setState({ tutorialOpen: true });
+  }
+  new TutorialModal(hudRoot, {
+    onEnableCameraAndStart: () => {
+      if (liveWebcam && !liveWebcam.isRunning()) {
+        store.setState({ cameraCardCollapsed: false });
+        void liveWebcam.start();
+      }
+    },
+  });
   new AriaAnnouncer(hudRoot);
 
   window.addEventListener('resize', () => {
