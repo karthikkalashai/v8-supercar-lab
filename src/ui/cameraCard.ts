@@ -13,6 +13,7 @@ const HAND_BONES: ReadonlyArray<[number, number]> = [
 
 export interface CameraCardCallbacks {
   onToggleCamera: () => void;
+  onOpenManual: () => void;
 }
 
 export class CameraCard {
@@ -62,7 +63,10 @@ export class CameraCard {
         <div class="cam-hand-pill" id="cam-chip-left"><span class="status-dot"></span>Left</div>
         <div class="cam-hand-pill" id="cam-chip-right"><span class="status-dot"></span>Right</div>
       </div>
-      <button type="button" class="cam-footer-btn" id="cam-footer-toggle-btn">Enable camera</button>
+      <div class="cam-footer-row">
+        <button type="button" class="cam-footer-btn" id="cam-footer-toggle-btn">Enable camera</button>
+        <button type="button" class="cam-manual-btn" id="cam-manual-btn" title="Open Gesture Manual">Manual</button>
+      </div>
       <div class="cam-privacy">Runs locally · video never leaves browser</div>
     `;
     container.appendChild(this.card);
@@ -82,6 +86,7 @@ export class CameraCard {
 
     this.toggleCamBtn.addEventListener('click', callbacks.onToggleCamera);
     this.card.querySelector('#cam-footer-toggle-btn')!.addEventListener('click', callbacks.onToggleCamera);
+    this.card.querySelector('#cam-manual-btn')!.addEventListener('click', callbacks.onOpenManual);
 
     this.sync();
     this.unsubscribe = store.subscribe((_s, changed) => {

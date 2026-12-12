@@ -19,6 +19,12 @@ test('completes Guided Mission 1 (Replace rear left brake disc) via mouse + veri
   await page.locator('#tut-skip-btn').click();
   await expect(page.locator('.tutorial-backdrop')).toBeHidden();
 
+  // Verify 1-click Gesture Manual button in Camera Card opens the 6-card reference sheet
+  await page.locator('#cam-manual-btn').click();
+  await expect(page.locator('.manual-grid .manual-card')).toHaveCount(6);
+  await page.locator('#tut-done-btn').click();
+  await expect(page.locator('.tutorial-backdrop')).toBeHidden();
+
   // 1. Switch to Guided mode & start Mission 1: Replace rear left brake disc
   await page.locator('[data-mode="guided"]').click();
   await page.locator('[data-mission-id="rear_left_brake_disc"]').click();

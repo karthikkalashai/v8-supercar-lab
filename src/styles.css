@@ -1496,3 +1496,122 @@ body,
     grid-template-columns: 1fr;
   }
 }
+
+/* ── Gesture Manual Modal & Camera Card Manual Button ────────────────────── */
+.cam-footer-row {
+  display: flex;
+  gap: 6px;
+}
+
+.cam-footer-row .cam-footer-btn {
+  flex: 1;
+}
+
+.cam-manual-btn {
+  padding: 6px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+  background: rgba(30, 41, 59, 0.78);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cam-manual-btn:hover {
+  border-color: var(--glass-border-strong);
+  color: var(--text-primary);
+}
+
+.tut-top-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tut-mode-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.tut-tab {
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--glass-border);
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tut-tab.active {
+  border-color: rgba(56, 189, 248, 0.65);
+  background: rgba(56, 189, 248, 0.16);
+  color: #e0f2fe;
+}
+
+.manual-modal {
+  width: min(680px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+}
+
+.manual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+
+.manual-card {
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 10px 11px;
+}
+
+.manual-card .tut-gesture-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.manual-kbd-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.manual-kbd-bar kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(51, 65, 85, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.manual-note {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .manual-grid {
+    grid-template-columns: 1fr;
+  }
+}

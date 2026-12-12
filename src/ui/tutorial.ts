@@ -95,8 +95,8 @@ export class TutorialModal {
   private readonly backdrop: HTMLElement;
   private readonly callbacks: TutorialCallbacks;
   private readonly unsubscribe: () => void;
-  /** -1 = Welcome landing screen, 0..2 = 30-second gesture tour steps */
-  private screenIndex = -1;
+  /** 'welcome' | 'manual' | 0..2 (30-sec tour steps) */
+  private view: 'welcome' | 'manual' | number = 'welcome';
 
   constructor(container: HTMLElement, callbacks: TutorialCallbacks) {
     this.callbacks = callbacks;
@@ -105,7 +105,7 @@ export class TutorialModal {
     this.backdrop.className = 'tutorial-backdrop';
     this.backdrop.setAttribute('role', 'dialog');
     this.backdrop.setAttribute('aria-modal', 'true');
-    this.backdrop.setAttribute('aria-label', 'V8 Supercar Lab welcome and gesture guide');
+    this.backdrop.setAttribute('aria-label', 'V8 Supercar Lab gesture manual and guide');
     this.backdrop.hidden = true;
     container.appendChild(this.backdrop);
 
@@ -116,7 +116,6 @@ export class TutorialModal {
     this.unsubscribe = store.subscribe((_s, changed) => {
       if (changed.has('tutorialOpen')) {
         if (store.getState().tutorialOpen) {
-          this.screenIndex = -1;
           this.render();
           this.backdrop.hidden = false;
         } else {
@@ -125,12 +124,25 @@ export class TutorialModal {
       }
     });
 
-    // If opened on boot, render immediately
     if (store.getState().tutorialOpen) {
-      this.screenIndex = -1;
+      this.view = 'welcome';
       this.render();
       this.backdrop.hidden = false;
     }
+  }
+
+  openManual(): void {
+    this.view = 'manual';
+    store.setState({ tutorialOpen: true });
+    this.render();
+    this.backdrop.hidden = false;
+  }
+
+  openTour(): void {
+    this.view = 0;
+    store.setState({ tutorialOpen: true });
+    this.render();
+    this.backdrop.hidden = false;
   }
 
   private markSeen(): void {
@@ -147,15 +159,20 @@ export class TutorialModal {
   }
 
   private render(): void {
-    if (this.screenIndex === -1) {
+    if (this.view === 'welcome') {
       this.renderWelcome();
       return;
     }
+    if (this.view === 'manual') {
+      this.renderManual();
+      return;
+    }
 
-    const step = TOUR_STEPS[this.screenIndex];
-    const isLast = this.screenIndex === TOUR_STEPS.length - 1;
+    const stepIndex = this.view;
+    const step = TOUR_STEPS[stepIndex];
+    const isLast = stepIndex === TOUR_STEPS.length - 1;
     const dotsHtml = TOUR_STEPS.map(
-      (_, i) => `<span class="tut-dot${i === this.screenIndex ? ' active' : ''}"></span>`
+      (_, i) => `<span class="tut-dot${i === stepIndex ? ' active' : ''}"></span>`
     ).join('');
 
     const cardsHtml = step.cards
@@ -187,7 +204,13 @@ export class TutorialModal {
 
     this.backdrop.innerHTML = `
       <div class="tutorial-modal tutorial-wide">
-        <div class="tut-badge">${step.badge}</div>
+        <div class="tut-top-bar">
+          <div class="tut-badge">${step.badge}</div>
+          <div class="tut-mode-tabs">
+            <button type="button" class="tut-tab active" data-tut-tab="tour">30-sec Tour</button>
+            <button type="button" class="tut-tab" data-tut-tab="manual">Gesture Manual</button>
+          </div>
+        </div>
         <h2 class="tut-title">${step.title}</h2>
         <p class="tut-body">${step.subtitle}</p>
         <div class="tut-gesture-grid">${cardsHtml}</div>
@@ -199,6 +222,7 @@ export class TutorialModal {
       </div>
     `;
 
+    this.bindTabs();
     this.backdrop.querySelector('#tut-skip-btn')?.addEventListener('click', () => this.dismiss());
     this.backdrop.querySelector('#tut-mouse-btn')?.addEventListener('click', () => this.dismiss());
     this.backdrop.querySelector('#tut-camera-btn')?.addEventListener('click', () => {
@@ -206,12 +230,75 @@ export class TutorialModal {
       this.callbacks.onEnableCameraAndStart();
     });
     this.backdrop.querySelector('#tut-back-btn')?.addEventListener('click', () => {
-      this.screenIndex = Math.max(-1, this.screenIndex - 1);
+      this.view = stepIndex === 0 ? 'welcome' : stepIndex - 1;
       this.render();
     });
     this.backdrop.querySelector('#tut-next-btn')?.addEventListener('click', () => {
-      this.screenIndex = Math.min(TOUR_STEPS.length - 1, this.screenIndex + 1);
+      this.view = Math.min(TOUR_STEPS.length - 1, stepIndex + 1);
       this.render();
+    });
+  }
+
+  private renderManual(): void {
+    const allCards = TOUR_STEPS.flatMap((s) => s.cards);
+    const cardsHtml = allCards
+      .map(
+        (c) => `
+          <div class="tut-gesture-card manual-card">
+            <div class="tut-gesture-icon">${c.icon}</div>
+            <div class="tut-gesture-copy">
+              <div class="tut-gesture-name">${c.name}</div>
+              <div class="tut-gesture-action">${c.action}</div>
+              <div class="tut-gesture-detail">${c.detail}</div>
+            </div>
+          </div>
+        `
+      )
+      .join('');
+
+    this.backdrop.innerHTML = `
+      <div class="tutorial-modal manual-modal">
+        <div class="tut-top-bar">
+          <div>
+            <div class="tut-badge">Quick Reference</div>
+            <h2 class="tut-title">Gesture &amp; Controls Manual</h2>
+          </div>
+          <div class="tut-mode-tabs">
+            <button type="button" class="tut-tab" data-tut-tab="tour">30-sec Tour</button>
+            <button type="button" class="tut-tab active" data-tut-tab="manual">Gesture Manual</button>
+            <button type="button" class="panel-collapse-btn" id="tut-close-x" aria-label="Close manual">×</button>
+          </div>
+        </div>
+        <div class="manual-grid">${cardsHtml}</div>
+        <div class="manual-kbd-bar">
+          <span><strong>Mouse:</strong> Left-drag orbit/grab · Click to Focus · Scroll zoom</span>
+          <span><strong>Keys:</strong> <kbd>R</kbd> Reset · <kbd>Space</kbd> Pause V8 · <kbd>[</kbd> <kbd>]</kbd> Explode · <kbd>Esc</kbd> Exit Focus</span>
+        </div>
+        <div class="tut-footer">
+          <span class="manual-note">Tip: Reopen anytime from the <strong>Manual</strong> button or <strong>?</strong> icon.</span>
+          <div class="tut-actions">
+            <button type="button" class="dock-btn active" id="tut-done-btn">Got it</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    this.bindTabs();
+    this.backdrop.querySelector('#tut-close-x')?.addEventListener('click', () => this.dismiss());
+    this.backdrop.querySelector('#tut-done-btn')?.addEventListener('click', () => this.dismiss());
+  }
+
+  private bindTabs(): void {
+    this.backdrop.querySelectorAll<HTMLButtonElement>('[data-tut-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tutTab;
+        if (target === 'manual') {
+          this.view = 'manual';
+        } else {
+          this.view = 0;
+        }
+        this.render();
+      });
     });
   }
 
@@ -243,15 +330,22 @@ export class TutorialModal {
           <button type="button" class="dock-btn active welcome-primary" id="tut-start-tour-btn">
             30-sec Gesture Tour →
           </button>
+          <button type="button" class="dock-btn" id="tut-open-manual-btn">
+            Gesture Manual
+          </button>
           <button type="button" class="dock-btn" id="tut-skip-btn">
-            Skip — Jump straight in
+            Skip
           </button>
         </div>
       </div>
     `;
 
     this.backdrop.querySelector('#tut-start-tour-btn')?.addEventListener('click', () => {
-      this.screenIndex = 0;
+      this.view = 0;
+      this.render();
+    });
+    this.backdrop.querySelector('#tut-open-manual-btn')?.addEventListener('click', () => {
+      this.view = 'manual';
       this.render();
     });
     this.backdrop.querySelector('#tut-skip-btn')?.addEventListener('click', () => this.dismiss());

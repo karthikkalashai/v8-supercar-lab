@@ -112,8 +112,12 @@ function bootstrap(): void {
     }
   };
 
+  let tutorialModal: TutorialModal | null = null;
+  const openManual = () => tutorialModal?.openManual();
+
   const cameraCard = new CameraCard(hudRoot, {
     onToggleCamera: toggleCamera,
+    onOpenManual: openManual,
   });
 
   const handleHandFrame = (frame: HandFrame) => {
@@ -221,7 +225,11 @@ function bootstrap(): void {
       window.setTimeout(() => store.clearToast(id), 2000);
     },
     onToggleHelp: () => {
-      store.setState({ tutorialOpen: !store.getState().tutorialOpen });
+      if (store.getState().tutorialOpen) {
+        store.setState({ tutorialOpen: false });
+      } else {
+        openManual();
+      }
     },
     onToggleCamera: toggleCamera,
     onExplodeChange: (value) => {
@@ -285,11 +293,11 @@ function bootstrap(): void {
     onInspectPart: (partId) => controller.enterFocus(partId),
   });
 
-  // Welcome Screen + 30-sec Skippable Gesture Tutorial & ARIA Live Announcer
+  // Welcome Screen + 30-sec Skippable Gesture Tutorial & Gesture Manual
   if (shouldShowWelcomeOnBoot(isSimModeEnabled())) {
     store.setState({ tutorialOpen: true });
   }
-  new TutorialModal(hudRoot, {
+  tutorialModal = new TutorialModal(hudRoot, {
     onEnableCameraAndStart: () => {
       if (liveWebcam && !liveWebcam.isRunning()) {
         store.setState({ cameraCardCollapsed: false });
